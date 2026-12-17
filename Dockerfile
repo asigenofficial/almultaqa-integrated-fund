@@ -33,7 +33,8 @@ RUN apt-get update \
         libzip-dev \
         unzip \
     && docker-php-ext-install -j2 pdo_pgsql pgsql intl zip opcache bcmath \
-    && a2enmod rewrite headers \
+    && rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.* \
+    && a2enmod mpm_prefork rewrite headers \
     && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && printf '%s\n' \
         'upload_max_filesize=10M' \
@@ -99,6 +100,9 @@ RUN printf '%s\n' \
         'php artisan route:cache' \
         'php artisan view:cache' \
         'chown -R www-data:www-data storage bootstrap/cache' \
+        'rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*' \
+        'ln -sf /etc/apache2/mods-available/mpm_prefork.load /etc/apache2/mods-enabled/mpm_prefork.load' \
+        'ln -sf /etc/apache2/mods-available/mpm_prefork.conf /etc/apache2/mods-enabled/mpm_prefork.conf' \
         'exec apache2-foreground' \
         > /usr/local/bin/docker-entrypoint.sh \
     && chmod +x /usr/local/bin/docker-entrypoint.sh
