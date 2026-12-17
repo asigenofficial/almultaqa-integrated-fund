@@ -95,6 +95,19 @@ RUN printf '%s\n' \
         '#!/bin/sh' \
         'set -eu' \
         'export PORT="${PORT:-8080}"' \
+        'export APP_ENV="${APP_ENV:-production}"' \
+        'export LOG_CHANNEL="${LOG_CHANNEL:-stderr}"' \
+        'export SESSION_DRIVER="${SESSION_DRIVER:-file}"' \
+        'export SESSION_COOKIE="${SESSION_COOKIE:-almultaqa_management_session}"' \
+        'export CACHE_STORE="${CACHE_STORE:-file}"' \
+        'export QUEUE_CONNECTION="${QUEUE_CONNECTION:-sync}"' \
+        'if [ -z "${APP_URL:-}" ] && [ -n "${RAILWAY_PUBLIC_DOMAIN:-}" ]; then export APP_URL="https://$RAILWAY_PUBLIC_DOMAIN"; fi' \
+        'if [ -z "${DB_URL:-}" ] && [ -n "${DATABASE_URL:-}" ]; then export DB_URL="$DATABASE_URL"; fi' \
+        'if [ -n "${DB_URL:-}" ] || [ -n "${DB_HOST:-}" ]; then export DB_CONNECTION="${DB_CONNECTION:-pgsql}"; fi' \
+        'if [ -z "${APP_KEY:-}" ]; then' \
+        '    echo "WARNING: APP_KEY is not set; generating a temporary key for this container. Set a permanent APP_KEY in Railway Variables." >&2' \
+        '    export APP_KEY="base64:$(head -c 32 /dev/urandom | base64 | tr -d "\n")"' \
+        'fi' \
         'mkdir -p storage/app/private storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache' \
         'php artisan config:cache' \
         'php artisan route:cache' \
