@@ -13,6 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
         $middleware->preventRequestForgery(except: ['api/v1/public/payments/webhook']);
         $middleware->alias(['shared.admin' => SharedAdminSession::class]);
     })
