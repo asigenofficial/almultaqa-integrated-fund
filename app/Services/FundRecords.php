@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class FundRecords
@@ -24,6 +25,9 @@ class FundRecords
     {
         $d = $this->definition($resource);
         $this->access->global($actor);
+        if ($d['table'] === 'fund_showcase_items' && ! Schema::hasTable('fund_showcase_items')) {
+            app(FinanceSchema::class)->install();
+        }
         $q = DB::table($d['table']);
         if (isset($d['scope'])) {
             $q->where('scope', $d['scope']);
@@ -63,6 +67,9 @@ class FundRecords
                 if (! empty($data['published_at'])) {
                     $data['published_at'] = Carbon::parse($data['published_at'], 'Asia/Riyadh')->utc()->format('Y-m-d H:i:s');
                 }
+            }
+            if (in_array($resource, ['achievements', 'library'], true)) {
+                $data['scope'] = $d['scope'];
             }
             if ($id) {
                 DB::table($d['table'])->where('id', $id)->update($data);

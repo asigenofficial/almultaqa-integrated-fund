@@ -14,6 +14,7 @@ Route::prefix('api/v1')->group(function (): void {
         Route::get('fund', [PublicFundController::class, 'overview']);
         Route::get('news', [PublicFundController::class, 'news']);
         Route::get('news/{slug}', [PublicFundController::class, 'article']);
+        Route::get('showcase/{section}', [PublicFundController::class, 'showcase'])->whereIn('section', ['achievements', 'library']);
         Route::post('donations', [PublicFundController::class, 'donation'])->middleware('throttle:fund-submission');
         Route::post('payments/checkout', [FinanceController::class, 'checkout'])->middleware('throttle:fund-submission');
         Route::get('payments/{id}', [FinanceController::class, 'receipt'])->middleware('throttle:fund-receipt');
@@ -37,6 +38,8 @@ Route::prefix('api/v1')->group(function (): void {
         Route::post('donations/{id}/sync', [FinanceController::class, 'sync'])->whereNumber('id');
         Route::get('fund/about', [FundController::class, 'show']);
         Route::put('fund/about', [FundController::class, 'update']);
+        Route::get('fund/sections', [FundController::class, 'sections']);
+        Route::put('fund/sections', [FundController::class, 'updateSections']);
         Route::post('uploads', [UploadController::class, 'store']);
         Route::post('categories', [ManagementController::class, 'category']);
         Route::post('donations/{id}/status', [ManagementController::class, 'donationStatus'])->whereNumber('id');

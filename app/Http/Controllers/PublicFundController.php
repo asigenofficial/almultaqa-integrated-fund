@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\FundSections;
 use App\Services\MoyasarCheckout;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\JsonResponse;
@@ -56,7 +57,18 @@ class PublicFundController extends Controller
             'stats' => ['raised_amount' => round((float) DB::table('donations')->where('status', 'approved')->sum('amount'), 2), 'donations_count' => DB::table('donations')->where('status', 'approved')->count(), 'campaigns_count' => $this->campaigns()->count()],
             'bank_transfer_enabled' => DB::table('fund_payment_methods')->where('is_active', true)->exists() || (! DB::table('fund_payment_methods')->exists() && ! empty($about['iban'])),
             'payment_methods' => DB::table('fund_payment_methods')->where('is_active', true)->orderBy('sort_order')->orderBy('id')->get(['id', 'name_ar', 'type', 'bank_name', 'account_name', 'account_number', 'iban', 'instructions', 'requires_proof']),
-            'card_payment_enabled' => app(MoyasarCheckout::class)->enabled(), 'card_payment_mode' => 'test'])->header('Cache-Control', 'no-store');
+            'card_payment_enabled' => app(MoyasarCheckout::class)->enabled(), 'sections' => app(FundSections::class)->visibility(), 'card_payment_mode' => 'test'])->header('Cache-Control', 'no-store');
+    }
+
+    public function showcase(string $section, FundSections $sections): JsonResponse
+    {
+        abort_unless(in_array($section, FundSections::KEYS, true) && $sections->visibility()[$section], 404);
+        $items = $sections->tableReady()
+            ? DB::table('fund_showcase_items')->where('scope', $section)->where('status', 'published')->where('visibility', 'public')
+                ->orderBy('sort_order')->orderByDesc('id')->limit(100)->get(['id', 'title_ar', 'title_en', 'summary_ar', 'summary_en', 'image_url', 'link_url'])
+            : [];
+
+        return response()->json(['data' => $items])->header('Cache-Control', 'no-store');
     }
 
     public function news(Request $request): JsonResponse

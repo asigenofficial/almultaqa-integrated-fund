@@ -51,6 +51,22 @@ class FinanceSchema
                     $t->timestamp('created_at')->index();
                 });
             }
+            if (! Schema::hasTable('fund_showcase_items')) {
+                Schema::create('fund_showcase_items', function (Blueprint $t): void {
+                    $t->id();
+                    $t->string('scope', 32)->index();
+                    $t->string('title_ar', 240);
+                    $t->string('title_en', 240)->nullable();
+                    $t->text('summary_ar')->nullable();
+                    $t->text('summary_en')->nullable();
+                    $t->string('image_url', 2048)->nullable();
+                    $t->string('link_url', 2048)->nullable();
+                    $t->string('status', 32)->default('published')->index();
+                    $t->string('visibility', 32)->default('public');
+                    $t->unsignedInteger('sort_order')->default(0);
+                    $t->timestamp('created_at');
+                });
+            }
             if (! Schema::hasTable('fund_payment_attempts')) {
                 Schema::create('fund_payment_attempts', function (Blueprint $t): void {
                     $t->uuid('id')->primary();

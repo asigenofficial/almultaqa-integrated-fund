@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\FundSections;
 use App\Services\SharedAccess;
 use App\Services\SharedChangeLog;
 use Illuminate\Http\JsonResponse;
@@ -19,6 +20,25 @@ class FundController extends Controller
         $value = DB::table('family_settings')->where('setting_key', 'fund_about')->value('setting_value') ?? '{}';
 
         return response()->json(['data' => json_decode($value, true) ?: [], 'version' => hash('sha256', $value)]);
+    }
+
+    public function sections(Request $request, FundSections $sections): JsonResponse
+    {
+        $this->access->global($request->user());
+        $this->access->require($request->user(), 'cms.manage');
+
+        return response()->json(['sections' => $sections->visibility()]);
+    }
+
+    public function updateSections(Request $request, FundSections $sections): JsonResponse
+    {
+        $this->access->global($request->user());
+        $this->access->require($request->user(), 'cms.manage');
+        $data = $request->validate(['achievements' => 'sometimes|boolean', 'library' => 'sometimes|boolean']);
+        $saved = $sections->save($data);
+        $this->audit->record($request->user(), 'updated', 'settings', 'fund_sections');
+
+        return response()->json(['sections' => $saved, 'message' => 'تم تحديث ظهور الأقسام.']);
     }
 
     public function update(Request $request): JsonResponse

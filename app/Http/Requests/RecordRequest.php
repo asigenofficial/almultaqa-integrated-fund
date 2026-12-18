@@ -50,6 +50,12 @@ class RecordRequest extends FormRequest
                 'status' => ['required', Rule::in(['draft', 'active', 'paused', 'completed', 'archived'])], 'visibility' => ['required', Rule::in(['public', 'hidden'])],
                 'sort_order' => 'required|integer|min:0|max:99999', 'cover_image' => $url,
             ],
+            'achievements', 'library' => [
+                'title_ar' => 'required|string|max:240', 'title_en' => $short, 'summary_ar' => 'nullable|string|max:3000', 'summary_en' => 'nullable|string|max:3000',
+                'image_url' => $url, 'link_url' => $url,
+                'status' => ['required', Rule::in(['draft', 'published', 'archived'])], 'visibility' => ['required', Rule::in(['public', 'hidden'])],
+                'sort_order' => 'required|integer|min:0|max:99999',
+            ],
             'donations' => [
                 'payment_method_id' => ['nullable', 'integer', Rule::exists('fund_payment_methods', 'id')],
                 'proof' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|extensions:jpg,jpeg,png,webp,pdf|max:8192',
