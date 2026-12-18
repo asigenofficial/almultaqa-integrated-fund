@@ -176,6 +176,8 @@
 .public-footer li a:hover,.public-footer li a.active{color:#d5ae77}
 .footer-bottom{border-top:1px solid rgba(213,174,119,0.22);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 20px;font-size:.85rem;color:#a9b4bc}
 .footer-bottom-license{display:inline-flex;align-items:center;gap:6px;color:#d5ae77;font-weight:700;font-variant-numeric:tabular-nums}
+.whatsapp-fab{position:fixed;bottom:22px;right:22px;z-index:45;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.24);transition:transform .16s ease,box-shadow .16s ease}
+.whatsapp-fab:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,0.3)}
 
 /* Subpages, Donate, Policies, Contact */
 .public-page-heading{text-align:center;padding:48px 0 32px}
