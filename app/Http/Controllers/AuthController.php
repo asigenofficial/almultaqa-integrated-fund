@@ -61,7 +61,6 @@ class AuthController extends Controller
 
     private function establish(Request $request, User $user): JsonResponse
     {
-        abort_unless(in_array($user->role, ['super_admin', 'family_admin', 'moderator'], true), 403, 'هذه اللوحة مخصصة لإدارة الصندوق.');
         Auth::login($user);
         $request->session()->regenerate();
         $request->session()->put('shared_token_version', (int) $user->token_version);

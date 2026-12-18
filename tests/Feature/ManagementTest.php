@@ -59,10 +59,15 @@ class ManagementTest extends TestCase
     }
 
     #[TestWith(['member'])] #[TestWith(['branch_admin'])]
-    public function test_accounts_outside_fund_administration_cannot_login(string $role): void
+    public function test_accounts_outside_fund_administration_can_login_to_site_but_cannot_access_admin_routes(string $role): void
     {
         $u = User::factory()->create(['role' => $role]);
-        $this->postJson('/api/v1/login', ['identity' => $u->username, 'password' => 'password'])->assertForbidden();
+        $this->postJson('/api/v1/login', ['identity' => $u->username, 'password' => 'password'])
+            ->assertOk()
+            ->assertJsonPath('user.is_admin', false);
+        $this->getJson('/api/v1/me')->assertOk()->assertJsonPath('user.is_admin', false);
+        $this->getJson('/api/v1/dashboard')->assertForbidden();
+        $this->getJson('/api/v1/donations')->assertForbidden();
     }
 
     public function test_wrong_password_does_not_authenticate(): void

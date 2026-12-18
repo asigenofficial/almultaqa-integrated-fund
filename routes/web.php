@@ -23,9 +23,11 @@ Route::prefix('api/v1')->group(function (): void {
     Route::get('csrf', [AuthController::class, 'csrf']);
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:20,1');
     Route::post('session/bridge', [AuthController::class, 'bridge'])->middleware('throttle:10,1');
-    Route::middleware(['shared.admin', 'throttle:fund-private'])->group(function (): void {
+    Route::middleware(['shared.admin:any', 'throttle:fund-private'])->group(function (): void {
         Route::get('me', [AuthController::class, 'me']);
         Route::post('logout', [AuthController::class, 'logout']);
+    });
+    Route::middleware(['shared.admin', 'throttle:fund-private'])->group(function (): void {
         Route::get('dashboard', DashboardController::class);
         Route::get('options', [ManagementController::class, 'options']);
         Route::get('finance/reports', [FinanceController::class, 'reports']);
