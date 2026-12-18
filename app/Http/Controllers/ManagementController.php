@@ -54,6 +54,11 @@ class ManagementController extends Controller
         if ($resource === 'fund-news') {
             $data['media'] = DB::table('news_media')->where('news_id', $id)->orderBy('sort_order')->get();
         }
+        if (in_array($resource, ['achievements', 'library'], true)) {
+            $data['media'] = \Illuminate\Support\Facades\Schema::hasTable('fund_showcase_media')
+                ? DB::table('fund_showcase_media')->where('showcase_item_id', $id)->orderBy('sort_order')->get()
+                : [];
+        }
         if ($resource === 'donations') {
             $detail = DB::table('fund_donation_details')->where('donation_id', $id)->first();
             $data['payment_detail'] = $detail ? ['payment_method_id' => $detail->payment_method_id, 'method_name' => $detail->method_name, 'transfer_reference' => $detail->transfer_reference, 'proof_url' => $detail->proof_path ? route('fund.proof', ['id' => $id], false) : null] : null;

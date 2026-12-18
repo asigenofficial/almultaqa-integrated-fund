@@ -25,7 +25,7 @@ class FundRecords
     {
         $d = $this->definition($resource);
         $this->access->global($actor);
-        if ($d['table'] === 'fund_showcase_items' && ! Schema::hasTable('fund_showcase_items')) {
+        if ($d['table'] === 'fund_showcase_items' && (! Schema::hasTable('fund_showcase_items') || ! Schema::hasTable('fund_showcase_media'))) {
             app(FinanceSchema::class)->install();
         }
         $q = DB::table($d['table']);
@@ -83,11 +83,13 @@ class FundRecords
                 }
                 $id = DB::table($d['table'])->insertGetId($data);
             }
-            if ($media !== null && $resource === 'fund-news') {
-                $this->access->require($actor, 'news.media_upload');
-                DB::table('news_media')->where('news_id', $id)->delete();
+            if ($media !== null && in_array($resource, ['fund-news', 'achievements', 'library'], true)) {
+                $this->access->require($actor, $resource === 'fund-news' ? 'news.media_upload' : 'cms.manage');
+                $mediaTable = $resource === 'fund-news' ? 'news_media' : 'fund_showcase_media';
+                $foreignKey = $resource === 'fund-news' ? 'news_id' : 'showcase_item_id';
+                DB::table($mediaTable)->where($foreignKey, $id)->delete();
                 foreach ($media as $i => $item) {
-                    DB::table('news_media')->insert(['news_id' => $id, 'url' => $item['url'], 'media_type' => $item['media_type'], 'caption_ar' => strip_tags($item['caption_ar'] ?? ''), 'sort_order' => $i, 'created_at' => now('UTC')->format('Y-m-d H:i:s')]);
+                    DB::table($mediaTable)->insert([$foreignKey => $id, 'url' => $item['url'], 'media_type' => $item['media_type'], 'caption_ar' => strip_tags($item['caption_ar'] ?? ''), 'sort_order' => $i, 'created_at' => now('UTC')->format('Y-m-d H:i:s')]);
                 }
             }
             $this->audit->record($actor, $existing ? 'updated' : 'created', $resource, $id);

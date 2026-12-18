@@ -70,7 +70,15 @@ class PublicFundController extends Controller
         $items = $sections->tableReady()
             ? DB::table('fund_showcase_items')->where('scope', $section)->where('status', 'published')->where('visibility', 'public')
                 ->orderBy('sort_order')->orderByDesc('id')->limit(100)->get(['id', 'title_ar', 'title_en', 'summary_ar', 'summary_en', 'image_url', 'link_url'])
-            : [];
+            : collect();
+        if ($items->isNotEmpty() && \Illuminate\Support\Facades\Schema::hasTable('fund_showcase_media')) {
+            $media = DB::table('fund_showcase_media')->whereIn('showcase_item_id', $items->pluck('id'))->orderBy('sort_order')->get(['showcase_item_id', 'media_type', 'url', 'caption_ar'])->groupBy('showcase_item_id');
+            $items = $items->map(function ($item) use ($media) {
+                $item->media = ($media->get($item->id) ?? collect())->values();
+
+                return $item;
+            });
+        }
 
         return response()->json(['data' => $items])->header('Cache-Control', 'no-store');
     }

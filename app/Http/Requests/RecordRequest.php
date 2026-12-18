@@ -55,6 +55,7 @@ class RecordRequest extends FormRequest
                 'image_url' => $url, 'link_url' => $url,
                 'status' => ['required', Rule::in(['draft', 'published', 'archived'])], 'visibility' => ['required', Rule::in(['public', 'hidden'])],
                 'sort_order' => 'required|integer|min:0|max:99999',
+                'media' => 'sometimes|array|max:20', 'media.*.url' => array_merge(['required'], $url), 'media.*.media_type' => ['required', Rule::in(['image', 'video'])], 'media.*.caption_ar' => $short,
             ],
             'donations' => [
                 'payment_method_id' => ['nullable', 'integer', Rule::exists('fund_payment_methods', 'id')],
