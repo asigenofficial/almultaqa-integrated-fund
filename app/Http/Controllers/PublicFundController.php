@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\FundSections;
 use App\Services\MoyasarCheckout;
+use App\Services\PaymentSettings;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -52,12 +53,15 @@ class PublicFundController extends Controller
             ->selectSub(DB::table('donations')->selectRaw('COALESCE(SUM(amount),0)')->whereColumn('campaign_id', 'donation_campaigns.id')->where('status', 'approved'), 'raised_amount')
             ->orderBy('sort_order')->orderBy('id')->limit(24)->get();
         $about = $this->about();
+        $paymentSettings = app(PaymentSettings::class);
+        $provider = $paymentSettings->value('provider') ?: 'moyasar';
+        $mode = $paymentSettings->value('mode') ?: 'test';
 
         return response()->json(['about' => (object) $about, 'campaigns' => $campaigns, 'news' => $this->newsQuery()->orderByDesc('published_at')->orderByDesc('id')->limit(3)->get(self::NEWS_FIELDS),
             'stats' => ['raised_amount' => round((float) DB::table('donations')->where('status', 'approved')->sum('amount'), 2), 'donations_count' => DB::table('donations')->where('status', 'approved')->count(), 'campaigns_count' => $this->campaigns()->count()],
             'bank_transfer_enabled' => DB::table('fund_payment_methods')->where('is_active', true)->exists() || (! DB::table('fund_payment_methods')->exists() && ! empty($about['iban'])),
             'payment_methods' => DB::table('fund_payment_methods')->where('is_active', true)->orderBy('sort_order')->orderBy('id')->get(['id', 'name_ar', 'type', 'bank_name', 'account_name', 'account_number', 'iban', 'instructions', 'requires_proof']),
-            'card_payment_enabled' => app(MoyasarCheckout::class)->enabled(), 'sections' => app(FundSections::class)->visibility(), 'card_payment_mode' => 'test'])->header('Cache-Control', 'no-store');
+            'card_payment_enabled' => app(MoyasarCheckout::class)->enabled(), 'card_payment_provider' => $provider, 'card_payment_mode' => $mode, 'sections' => app(FundSections::class)->visibility()])->header('Cache-Control', 'no-store');
     }
 
     public function showcase(string $section, FundSections $sections): JsonResponse
