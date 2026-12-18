@@ -59,7 +59,7 @@ class FinanceController extends Controller
         abort_unless($attempt?->invoice_id, 404);
         $gateway->reconcile($attempt->invoice_id);
 
-        return response()->json(['message' => 'تم التحقق من حالة المحاولة لدى ميسر.']);
+        return response()->json(['message' => 'تم التحقق من حالة المحاولة لدى بوابة الدفع.']);
     }
 
     public function settings(Request $request, PaymentSettings $settings): JsonResponse
@@ -153,6 +153,6 @@ class FinanceController extends Controller
         abort_unless($attempt?->invoice_id, 404);
         $gateway->reconcile($attempt->invoice_id);
 
-        return response()->json(['message' => 'تم التحقق من حالة الدفع لدى ميسر.']);
+        return response()->json(['message' => 'تم التحقق من حالة الدفع لدى بوابة الدفع.']);
     }
 }

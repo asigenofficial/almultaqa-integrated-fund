@@ -62,7 +62,7 @@ class DonationLedger
         return DB::transaction(function () use ($id, $status, $note, $actor, $verified): object {
             $donation = DB::table('donations')->where('id', $id)->lockForUpdate()->first();
             abort_unless($donation, 404);
-            abort_if(! $verified && DB::table('fund_payment_attempts')->where('donation_id', $id)->exists(), 409, 'حالة الدفع الإلكتروني تُحدّث بعد التحقق من ميسر فقط.');
+            abort_if(! $verified && DB::table('fund_payment_attempts')->where('donation_id', $id)->exists(), 409, 'حالة الدفع الإلكتروني تُحدّث بعد التحقق من بوابة الدفع فقط.');
             if ($donation->status === $status) {
                 return $donation;
             }

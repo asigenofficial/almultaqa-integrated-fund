@@ -45,7 +45,7 @@ class PaymentSettings
         return match ($field) {
             'moyasar_secret_key' => (string) config('fund-payments.moyasar_secret_key'),
             'public_base_url' => (string) config('fund-payments.public_base_url'),
-            'provider' => 'moyasar',
+            'provider' => 'tuwaiq',
             'mode' => 'test',
             default => '',
         };
