@@ -16,7 +16,7 @@ import {ResourcePage} from './ResourcePage';
 import {FundPage} from './FundPage';
 import {PublicSite} from './PublicSite';
 const roles:Record<string,string>={super_admin:'المدير العام',family_admin:'مدير الأسرة',moderator:'مشرف الصندوق'};
-function Brand(){return <div className="brand"><span className="brand-mark"><Landmark size={27} strokeWidth={1.5}/></span><div><strong>صندوق الملتقى</strong><span>التكافلي <i/> لوحة الإدارة</span></div></div>;}
+function Brand(){return <div className="brand"><img className="brand-logo" src="/images/logo-sand.png" alt="صندوق أسرة البديوي - الملتقى التكافلي"/><span>لوحة الإدارة</span></div>;}
 function Login({onLogin}:{onLogin:(u:Data)=>void}){
  const [identity,setIdentity]=useState(''),[password,setPassword]=useState(''),[show,setShow]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
  async function login(e:FormEvent){e.preventDefault();setBusy(true);setError('');try{await api('csrf');const r=await send('login','POST',{identity,password});setPassword('');onLogin(r.user);}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
