@@ -5,6 +5,7 @@ import {Link,NavLink,useLocation,useParams,useSearchParams} from 'react-router-d
 import {HeartHandshake,ArrowUpLeft,ArrowLeft,ShieldCheck,Target,Sprout,Newspaper,CalendarDays,Menu,X,Landmark,ChevronLeft,ChevronRight,Trophy,Library,Sun,Moon,Globe,MessageCircle} from 'lucide-react';
 import {api,send,money,date,ApiError,type Data} from './api';
 import {Busy,ErrorBox} from './ui';
+import {WhatsAppIcon} from './ui';
 import '../css/public.css';
 function safeUrl(value:unknown):string|undefined {const s=String(value||'');return /^(https?:\/\/|\/(?!\/))/.test(s)?s:undefined;}
 function PublicBrand(){return <Link className="public-brand" to="/" aria-label="صندوق أسرة البديوي - الملتقى التكافلي"><img className="public-brand-logo" src="/images/logo-sand.png" alt="صندوق أسرة البديوي - الملتقى التكافلي"/></Link>;}
@@ -92,5 +93,5 @@ export function PublicSite({notFound=false}:{notFound?:boolean}){
    <span>© {new Intl.DateTimeFormat('en',{year:'numeric',calendar:'gregory'}).format(new Date())} صندوق الملتقى التكافلي التابع لأسرة البديوي. جميع الحقوق محفوظة.</span>
    <span className="footer-bottom-license"><ShieldCheck size={14}/><span>رقم الترخيص:</span><span dir="ltr">1200718700</span></span>
   </div>
- </div></footer>{waDigits?<a className="whatsapp-fab" href={'https://wa.me/'+waDigits} target="_blank" rel="noreferrer" aria-label="تواصل معنا عبر واتساب" title="تواصل معنا عبر واتساب"><MessageCircle size={26}/></a>:<Link className="whatsapp-fab" to="/contact" aria-label="تواصل معنا" title="تواصل معنا"><MessageCircle size={26}/></Link>}</div>;
+ </div></footer>{waDigits?<a className="whatsapp-fab" href={'https://wa.me/'+waDigits} target="_blank" rel="noreferrer" aria-label="تواصل معنا عبر واتساب" title="تواصل معنا عبر واتساب"><WhatsAppIcon size={28}/></a>:<Link className="whatsapp-fab" to="/contact" aria-label="تواصل معنا" title="تواصل معنا"><WhatsAppIcon size={28}/></Link>}</div>;
 }
