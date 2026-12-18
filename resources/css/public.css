@@ -205,8 +205,11 @@
 .article-gallery figcaption{font-size:12px;color:var(--pub-muted);padding-top:6px}
 
 /* Donate */
-.donate-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:start;margin-bottom:60px}
-.bank-panel{background:var(--pub-elevated);border:1px solid var(--pub-border);border-radius:16px;padding:28px;position:sticky;top:84px;box-shadow:var(--pub-shadow)}
+.donate-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:stretch;margin-bottom:60px}
+.bank-panel{background:var(--pub-elevated);border:1px solid var(--pub-border);border-radius:16px;padding:28px;box-shadow:var(--pub-shadow);display:flex;flex-direction:column}
+.donate-steps{list-style:none;padding:16px 0 0;margin:auto 0 0;border-top:1px solid var(--pub-border-soft);display:grid;gap:12px}
+.donate-steps li{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--pub-muted)}
+.donate-steps strong{color:var(--pub-text);font-size:13px}
 .bank-panel>svg{color:var(--pub-primary);margin-bottom:12px}
 .bank-panel h2{font-size:25px;margin-bottom:10px}
 .bank-panel>p{color:var(--pub-muted);font-size:13.5px;line-height:1.9}
