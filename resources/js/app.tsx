@@ -33,7 +33,7 @@ function App(){
  useEffect(()=>{setOpen(false);setNotifications(false);setProfileOpen(false);window.scrollTo({top:0,behavior:'instant'});},[location.pathname]);
  useEffect(()=>{if(user)api('dashboard').then(r=>setPending(r.stats.donations?.pending||0)).catch(()=>{});},[location.pathname,user?.id,toast]);
  useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),4500);return()=>clearTimeout(t);},[toast]);
- const title=modules.find(m=>location.pathname.endsWith('/'+m.key))?.title||(location.pathname.endsWith('fund-about')?'عن الصندوق':location.pathname.endsWith('reports')?'تقارير التبرعات':location.pathname.endsWith('payments')?'المدفوعات الإلكترونية':location.pathname.endsWith('payment-settings')?'إعدادات بوابة الدفع':'نظرة عامة');
+ const title=location.pathname==='/login'?'تسجيل الدخول':modules.find(m=>location.pathname.endsWith('/'+m.key))?.title||(location.pathname.endsWith('fund-about')?'عن الصندوق':location.pathname.endsWith('reports')?'تقارير التبرعات':location.pathname.endsWith('payments')?'المدفوعات الإلكترونية':location.pathname.endsWith('payment-settings')?'إعدادات بوابة الدفع':'نظرة عامة');
  useEffect(()=>{document.title=title+' | صندوق الملتقى التكافلي';},[title]);
  if(loading)return <div className="app-loading"><Brand/><Busy text="جارٍ تجهيز مساحة الإدارة…"/></div>;
  if(initialError)return <div className="app-loading"><Brand/><ErrorBox message={initialError} retry={load}/></div>;
