@@ -30,6 +30,8 @@ Route::prefix('api/v1')->group(function (): void {
         Route::get('finance/reports', [FinanceController::class, 'reports']);
         Route::get('finance/export', [FinanceController::class, 'export']);
         Route::get('finance/payments', [FinanceController::class, 'attempts']);
+        Route::get('finance/settings', [FinanceController::class, 'settings']);
+        Route::put('finance/settings', [FinanceController::class, 'updateSettings']);
         Route::post('finance/payments/{id}/sync', [FinanceController::class, 'syncAttempt'])->whereUuid('id');
         Route::get('donations/{id}/proof', [FinanceController::class, 'proof'])->whereNumber('id')->name('fund.proof');
         Route::post('donations/{id}/sync', [FinanceController::class, 'sync'])->whereNumber('id');

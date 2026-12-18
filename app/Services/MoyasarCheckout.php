@@ -12,18 +12,23 @@ use Illuminate\Validation\ValidationException;
 
 class MoyasarCheckout
 {
+    public function __construct(private PaymentSettings $settings) {}
+
     public function enabled(): bool
     {
-        return str_starts_with((string) config('fund-payments.moyasar_secret_key'), 'sk_test_')
-            && filter_var(config('fund-payments.public_base_url'), FILTER_VALIDATE_URL)
-            && parse_url(config('fund-payments.public_base_url'), PHP_URL_SCHEME) === 'https';
+        $base = $this->settings->value('public_base_url');
+
+        return $this->settings->value('provider') === 'moyasar'
+            && str_starts_with($this->settings->value('moyasar_secret_key'), 'sk_test_')
+            && filter_var($base, FILTER_VALIDATE_URL)
+            && parse_url($base, PHP_URL_SCHEME) === 'https';
     }
 
     private function client(): PendingRequest
     {
         abort_unless($this->enabled(), 503, 'ميسر التجريبي غير مهيأ بعد.');
 
-        return Http::baseUrl('https://api.moyasar.com/v1')->acceptJson()->withBasicAuth(config('fund-payments.moyasar_secret_key'), '')->connectTimeout(5)->timeout(15);
+        return Http::baseUrl('https://api.moyasar.com/v1')->acceptJson()->withBasicAuth($this->settings->value('moyasar_secret_key'), '')->connectTimeout(5)->timeout(15);
     }
 
     public function create(array $data, Request $request): array
@@ -53,7 +58,7 @@ class MoyasarCheckout
             DB::table('fund_payment_attempts')->insert(['id' => $id, 'access_hash' => hash('sha256', $access), 'payload_hash' => $hash, 'donor_data' => Crypt::encryptString(json_encode($data)), 'amount_minor' => $minor, 'currency' => 'SAR', 'status' => 'creating', 'created_at' => now('UTC'), 'updated_at' => now('UTC')]);
         });
         $request->session()->put('fund_payment_'.$id, $access);
-        $base = rtrim(config('fund-payments.public_base_url'), '/');
+        $base = rtrim($this->settings->value('public_base_url'), '/');
         try {
             $invoice = $this->client()->post('/invoices', [
                 'amount' => $minor, 'currency' => 'SAR', 'description' => 'مساهمة تجريبية في صندوق الملتقى',

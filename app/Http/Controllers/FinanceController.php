@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Services\DonationReports;
 use App\Services\MoyasarCheckout;
+use App\Services\PaymentSettings;
+use App\Services\SharedChangeLog;
 use App\Services\SharedAccess;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -58,6 +60,43 @@ class FinanceController extends Controller
         $gateway->reconcile($attempt->invoice_id);
 
         return response()->json(['message' => 'تم التحقق من حالة المحاولة لدى ميسر.']);
+    }
+
+    public function settings(Request $request, PaymentSettings $settings): JsonResponse
+    {
+        $this->access->global($request->user());
+        $this->access->require($request->user(), 'donations.manage');
+
+        return response()->json($this->settingsPayload($settings));
+    }
+
+    public function updateSettings(Request $request, PaymentSettings $settings, SharedChangeLog $audit): JsonResponse
+    {
+        $this->access->global($request->user());
+        $this->access->require($request->user(), 'donations.manage');
+        $rules = [
+            'provider' => 'sometimes|in:moyasar,tuwaiq', 'mode' => 'sometimes|in:test,live',
+            'public_base_url' => ['sometimes', 'nullable', 'url:https', 'max:255'],
+            'tuwaiq_api_base_url' => ['sometimes', 'nullable', 'url:https', 'max:255'],
+        ];
+        foreach (PaymentSettings::SECRETS as $field) {
+            $rules[$field] = 'sometimes|nullable|string|max:500';
+            $rules['clear_'.$field] = 'sometimes|boolean';
+        }
+        $settings->save($request->validate($rules));
+        $audit->record($request->user(), 'updated', 'settings', 'payment_gateway');
+
+        return response()->json($this->settingsPayload($settings) + ['message' => 'تم حفظ إعدادات بوابة الدفع.']);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function settingsPayload(PaymentSettings $settings): array
+    {
+        $base = rtrim($settings->value('public_base_url') ?: url('/'), '/');
+
+        return ['settings' => $settings->masked(), 'webhook_url' => $base.'/api/v1/public/payments/webhook'];
     }
 
     public function proof(Request $request, int $id): StreamedResponse
