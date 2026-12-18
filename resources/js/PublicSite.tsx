@@ -2,7 +2,7 @@ import {PublicInformationPage,publicInformationLinks} from './PublicInformationP
 import {DonationForm} from './DonationForm';
 import {useEffect,useState,type FormEvent,type ReactNode} from 'react';
 import {Link,NavLink,useLocation,useParams,useSearchParams} from 'react-router-dom';
-import {HeartHandshake,ArrowUpLeft,ArrowLeft,ShieldCheck,Target,Sprout,Newspaper,CalendarDays,Menu,X,Landmark,ChevronLeft,ChevronRight,Trophy,Library,Sun,Moon} from 'lucide-react';
+import {HeartHandshake,ArrowUpLeft,ArrowLeft,ShieldCheck,Target,Sprout,Newspaper,CalendarDays,Menu,X,Landmark,ChevronLeft,ChevronRight,Trophy,Library,Sun,Moon,Globe} from 'lucide-react';
 import {api,send,money,date,ApiError,type Data} from './api';
 import {Busy,ErrorBox} from './ui';
 import '../css/public.css';
@@ -54,5 +54,40 @@ export function PublicSite({notFound=false}:{notFound?:boolean}){
  {data.news.length>0&&<GridSection kicker="من قلب المبادرات" title="أخبار الصندوق" description="أحدث المستجدات واللقاءات والمبادرات التكافلية." action={<Link to="/fund/news" className="public-text-link">جميع الأخبار<ArrowUpLeft size={18}/></Link>}><div className="sadu-grid">{data.news.map((n:Data)=><NewsCard item={n} key={n.id}/>)}</div></GridSection>}
  <section className="public-section"><div className="public-container"><div className="stats-card"><div className="public-stats"><div><span><HeartHandshake size={22}/></span><strong>{money(data.stats.raised_amount)}<small>ر.س</small></strong><p>إجمالي العطاء المعتمد</p></div><div><span><ShieldCheck size={22}/></span><strong>{money(data.stats.donations_count)}</strong><p>مساهمة معتمدة</p></div><div><span><Target size={22}/></span><strong>{money(data.stats.campaigns_count)}</strong><p>حملة متاحة للمساهمة</p></div></div></div></div></section>
  <section className="public-container"><div className="public-final-cta"><img className="public-cta-mark" src="/images/logo-mark.png" alt="" aria-hidden="true"/><span className="public-kicker">تكافلٌ اليوم، وأثرٌ للغد</span><h2>ما نقدّمه معًا،<br/>يصل أبعد.</h2><p>كن شريكًا في عطاء يقوّي الصلة ويصنع الأثر.</p><Link className="public-button filled" to="/fund/donate">ساهم الآن<HeartHandshake size={18}/></Link></div></section></>:<div className="public-container"><div className="public-page-heading"><span className="public-kicker">صندوق الملتقى التكافلي</span><h1>{aboutPage?'عن الصندوق':donate?'عطاؤك يصنع الأثر':achievementsPage?'الإنجازات':libraryPage?'المكتبة':'أخبار الصندوق'}</h1><p>{aboutPage?'رسالتنا وقيمنا، وما يجمعنا على العطاء.':donate?'مساهمة تقرّبنا، وخير يمتد أثره.':achievementsPage?'أبرز ما تحقق بتكاتف الأسرة وعطائها.':libraryPage?'وثائق ومواد تعريفية ومراجع الصندوق.':'مستجدات الصندوق وأخبار مبادراته.'}</p></div>{aboutPage?<><section className="public-section"><div className="about-card">{about}</div></section>{Array.isArray(a.objectives)&&a.objectives.length>0&&<section className="objectives-section"><span className="public-kicker">ما نسعى إليه</span><h2>{text('objectives_title','أهداف الصندوق')}</h2><div>{a.objectives.filter((v:unknown)=>typeof v==='string').map((v:string,i:number)=><article key={i}><span>{money(i+1).padStart(2,'٠')}</span><p>{v}</p></article>)}</div></section>}</>:donate?<DonationForm data={data}/>:achievementsPage?(sections.achievements?<ShowcaseList section="achievements"/>:<div className="public-empty"><Trophy size={40}/><h2>هذا القسم غير متاح حاليًا</h2><Link className="public-button outlined" to="/">العودة للرئيسية<ArrowUpLeft size={17}/></Link></div>):libraryPage?(sections.library?<ShowcaseList section="library"/>:<div className="public-empty"><Library size={40}/><h2>هذا القسم غير متاح حاليًا</h2><Link className="public-button outlined" to="/">العودة للرئيسية<ArrowUpLeft size={17}/></Link></div>):<NewsList/>}</div>}</main>
- <footer className="public-footer"><div className="public-container"><div className="footer-main"><PublicBrand/><p>صلة ممتدة، وأثر مستدام.<br/>معًا، نعتني بما يجمعنا.</p><div><Link to="/fund/about">عن الصندوق</Link><Link to="/fund/news">أخبار الصندوق</Link>{sections.achievements&&<Link to="/fund/achievements">الإنجازات</Link>}{sections.library&&<Link to="/fund/library">المكتبة</Link>}<Link to="/fund/donate">المساهمة</Link><Link to="/contact">تواصل معنا</Link>{!user?<Link to="/login">تسجيل الدخول</Link>:user.is_admin?<Link to="/management">لوحة التحكم</Link>:null}</div></div><nav className="footer-policy-links" aria-label="السياسات والتواصل">{publicInformationLinks.map(p=><NavLink key={p.path} to={p.path}>{p.title}</NavLink>)}</nav><div className="footer-bottom"><span>© {new Intl.DateTimeFormat('en',{year:'numeric',calendar:'gregory'}).format(new Date())} صندوق الملتقى التكافلي. جميع الحقوق محفوظة.</span><span>بالعطاء، نترك أثرًا.</span></div></div></footer></div>;
+ <footer className="public-footer"><div className="public-container">
+  <div className="footer-grid footer-grid-3">
+   <div className="footer-brand-col">
+    <div className="footer-brand-header"><PublicBrand/></div>
+    <div className="footer-license-card">
+     <span className="footer-license-badge"><ShieldCheck size={14}/><span>ترخيص رقم:</span><span className="license-num" dir="ltr">1200718700</span></span>
+     <p className="footer-license-lineage">عائلة البديوي من فخذ غفيلة من سنجارة (زوبع) من شمر</p>
+     <p className="footer-license-supervision">صندوق الملتقى التكافلي · صلة ممتدة، وأثر مستدام</p>
+     <div className="footer-license-location"><Globe size={14}/><span>بريدة، المملكة العربية السعودية</span></div>
+    </div>
+   </div>
+   <div className="footer-links-col">
+    <h4>روابط الصندوق</h4>
+    <ul>
+     <li><Link to="/">الرئيسية</Link></li>
+     <li><Link to="/fund/about">عن الصندوق</Link></li>
+     <li><Link to="/fund/news">أخبار الصندوق</Link></li>
+     {sections.achievements&&<li><Link to="/fund/achievements">الإنجازات</Link></li>}
+     {sections.library&&<li><Link to="/fund/library">المكتبة</Link></li>}
+     <li><Link to="/fund/donate">المساهمة</Link></li>
+     {!user?<li><Link to="/login">تسجيل الدخول</Link></li>:user.is_admin?<li><Link to="/management">لوحة التحكم</Link></li>:null}
+    </ul>
+   </div>
+   <div className="footer-links-col">
+    <h4>السياسات والتواصل</h4>
+    <ul>
+     {publicInformationLinks.map(p=><li key={p.path}><NavLink to={p.path}>{p.title}</NavLink></li>)}
+     <li><a href="https://budaiwi-family-portal-production.up.railway.app/" target="_blank" rel="noreferrer">بوابة الأسرة الرسمية</a></li>
+    </ul>
+   </div>
+  </div>
+  <div className="footer-bottom">
+   <span>© {new Intl.DateTimeFormat('en',{year:'numeric',calendar:'gregory'}).format(new Date())} صندوق الملتقى التكافلي التابع لأسرة البديوي. جميع الحقوق محفوظة.</span>
+   <span className="footer-bottom-license"><ShieldCheck size={14}/><span>رقم الترخيص:</span><span dir="ltr">1200718700</span></span>
+  </div>
+ </div></footer></div>;
 }

@@ -155,16 +155,27 @@
 .public-final-cta p{font-size:14px;line-height:2;color:#F3E5D2;margin:12px 0 24px}
 .public-final-cta .public-button.filled{background:#FAF6EE;color:#6A1F23}
 
-/* 7) Dark Footer */
-.public-footer{background:linear-gradient(180deg,#272F37 0%,#192127 100%);color:#EFE4D0;padding:42px 0 22px;margin-top:40px;border-top:3px solid #D7A974}
-.footer-main{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-bottom:28px}
-.footer-main>p{font-size:13px;line-height:2;color:#C2B8A3}
-.footer-main>div{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px;font-size:13px;color:#EFE4D0}
-.footer-main a:hover,.footer-policy-links a:hover,.footer-policy-links a.active{color:#D7A974}
-.footer-policy-links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 28px;padding:18px 0;margin-bottom:16px;border-top:1px solid rgba(215,169,116,0.22);font-size:12.5px;color:#C2B8A3}
-.footer-policy-links a{padding:4px 0;border-bottom:1px solid transparent}
-.footer-policy-links a.active{border-color:#D7A974}
-.footer-bottom{display:flex;justify-content:space-between;border-top:1px solid rgba(215,169,116,0.16);padding-top:18px;font-size:11px;color:#A6A095;gap:16px}
+/* 7) Dark Footer (matched to Family Portal) */
+.public-footer{background:linear-gradient(180deg,#272F37 0%,#192127 100%);color:#EFE4D0;padding:52px 0 28px;margin-top:40px;border-top:1px solid rgba(213,174,119,0.30);width:100%}
+:root[data-theme=dark] .public-footer{background:linear-gradient(180deg,#1B232A 0%,#11171B 100%)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;align-items:start;margin-bottom:36px}
+.footer-grid-3{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr)}
+.footer-brand-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.footer-brand-header{display:flex;align-items:center;gap:10px}
+.footer-license-card{padding:16px 18px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(213,174,119,0.28);display:flex;flex-direction:column;gap:8px}
+.footer-license-badge{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:4px 11px;border-radius:9999px;background:rgba(213,174,119,0.16);border:1px solid rgba(213,174,119,0.44);color:#e7cca0;font-size:.8rem;font-weight:800;margin-bottom:2px}
+.footer-license-badge .license-num{font-variant-numeric:tabular-nums;letter-spacing:.03em;color:#fff}
+.footer-license-lineage{margin:0;font-size:.9rem;font-weight:700;color:#faf6ee;line-height:1.7}
+.footer-license-supervision{margin:0;font-size:.84rem;font-weight:600;color:#d5ae77;line-height:1.55}
+.footer-license-location{display:inline-flex;align-items:center;gap:6px;margin-top:2px;font-size:.84rem;font-weight:600;color:#d8cfc2}
+.footer-license-location svg{color:#D5AE77;flex-shrink:0}
+.footer-links-col{min-width:0}
+.public-footer h4{color:#d5ae77;font-size:1.02rem;font-weight:700;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid rgba(213,174,119,0.18);font-family:'Tajawal',sans-serif}
+.public-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.public-footer li a{display:inline-flex;align-items:center;min-height:32px;padding:3px 0;color:#d8cfc2;font-size:.92rem;transition:color .15s ease}
+.public-footer li a:hover,.public-footer li a.active{color:#d5ae77}
+.footer-bottom{border-top:1px solid rgba(213,174,119,0.22);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 20px;font-size:.85rem;color:#a9b4bc}
+.footer-bottom-license{display:inline-flex;align-items:center;gap:6px;color:#d5ae77;font-weight:700;font-variant-numeric:tabular-nums}
 
 /* Subpages, Donate, Policies, Contact */
 .public-page-heading{text-align:center;padding:48px 0 32px}
@@ -296,6 +307,8 @@
  .hero-layout,.about-card,.donate-layout,.policy-layout,.contact-layout{grid-template-columns:1fr}
  .about-values,.sadu-grid,.objectives-section>div{grid-template-columns:1fr 1fr}
  .bank-panel,.policy-sidebar{position:static}
+ .footer-grid-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px}
+ .footer-grid-3 .footer-brand-col{grid-column:1/-1}
 }
 @media(max-width:720px){
  .public-container{width:calc(100% - 28px)}
@@ -313,9 +326,10 @@
  .about-values,.sadu-grid,.public-stats,.objectives-section>div{grid-template-columns:1fr}
  .general-fund-callout{flex-wrap:wrap;padding:22px}
  .general-fund-callout .public-button{width:100%}
- .footer-main{flex-direction:column;align-items:flex-start}
- .footer-policy-links{display:grid;grid-template-columns:1fr 1fr;text-align:center}
- .footer-bottom{flex-direction:column;gap:6px}
+ .public-footer{padding:40px 0 32px}
+ .footer-grid,.footer-grid-3{grid-template-columns:1fr;gap:24px;margin-bottom:28px}
+ .footer-grid-3 .footer-brand-col{grid-column:auto}
+ .footer-bottom{flex-direction:column;align-items:flex-start;gap:10px}
  .public-form-panel .form-grid{display:block}
  .login-return-link{top:14px;left:15px;font-size:11px}
 }
